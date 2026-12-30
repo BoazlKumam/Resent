@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { CheckIcon, RadioButtonIcon } from '@modrinth/assets'
 import { Accordion, defineMessages, useVIntl } from '@modrinth/ui'
-import { computed, onUnmounted, ref, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 
 import { injectOnboardingChecklist } from '@/providers/onboarding-checklist'
@@ -23,7 +23,6 @@ const {
 } = injectOnboardingChecklist()
 const onLibrary = computed(() => route.path === '/')
 const collapsedCornersVisible = ref(!onLibrary.value)
-let collapseTimer: ReturnType<typeof setTimeout> | undefined
 
 const messages = defineMessages({
 	title: {
@@ -40,7 +39,7 @@ const messages = defineMessages({
 	},
 	loginModrinth: {
 		id: 'onboarding-checklist.login-modrinth',
-		defaultMessage: 'Sign in to Modrinth',
+		defaultMessage: 'Sign in to Resent',
 	},
 })
 
@@ -57,12 +56,6 @@ const steps = computed(() => [
 		complete: hasLoggedIntoMinecraft.value,
 		action: () => emit('login-minecraft'),
 	},
-	{
-		id: 'login-modrinth',
-		label: formatMessage(messages.loginModrinth),
-		complete: hasLoggedIntoModrinth.value,
-		action: () => emit('login-modrinth'),
-	},
 ])
 
 const accordionButtonClass = computed(
@@ -71,20 +64,14 @@ const accordionButtonClass = computed(
 )
 
 function handleAccordionOpen() {
-	clearTimeout(collapseTimer)
 	collapsedCornersVisible.value = false
 }
 
 function handleAccordionClose() {
-	clearTimeout(collapseTimer)
-	collapseTimer = setTimeout(() => {
-		collapsedCornersVisible.value = true
-	}, 300)
+	collapsedCornersVisible.value = true
 }
 
 watch(onLibrary, (library) => (library ? handleAccordionOpen() : handleAccordionClose()))
-
-onUnmounted(() => clearTimeout(collapseTimer))
 </script>
 
 <template>

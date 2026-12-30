@@ -22,12 +22,12 @@ const settings = ref(await get())
 const messages = defineMessages({
 	adsConsentTitle: {
 		id: 'app.ads-consent.title',
-		defaultMessage: 'Your privacy and how ads support Modrinth',
+		defaultMessage: 'Your privacy and how ads support Resent',
 	},
 	adsConsentIntro: {
 		id: 'app.settings.privacy.ads-consent.intro',
 		defaultMessage:
-			'Ads make Modrinth possible and fund creator payouts. Our partners may store or access cookies in the app to personalize ads and measure performance. You can opt out or manage your preferences below.',
+			'Ads make Resent possible and fund creator payouts. Our partners may store or access cookies in the app to personalize ads and measure performance. You can opt out or manage your preferences below.',
 	},
 	adsConsentManage: {
 		id: 'app.ads-consent.manage',
@@ -44,7 +44,7 @@ const messages = defineMessages({
 	telemetryDescription: {
 		id: 'app.settings.privacy.telemetry.description',
 		defaultMessage:
-			"Modrinth collects analytics and usage data, such as which features are used, to help us improve the app. This data isn't linked to your name, email, or Modrinth account. By disabling this option, you opt out and your data will no longer be collected.",
+			"Resent collects analytics and usage data, such as which features are used, to help us improve the app. This data isn't linked to your name, email, or Resent account. By disabling this option, you opt out and your data will no longer be collected.",
 	},
 	installationIdTitle: {
 		id: 'app.settings.privacy.telemetry.installation-id.title',
@@ -53,7 +53,7 @@ const messages = defineMessages({
 	installationIdDescription: {
 		id: 'app.settings.privacy.telemetry.installation-id.description',
 		defaultMessage:
-			"The installation ID is a randomly generated identifier for this copy of the Modrinth app. It isn't linked to your name, email, or account.",
+			"The installation ID is a randomly generated identifier for this copy of Resent. It isn't linked to your name, email, or account.",
 	},
 	resetInstallationId: {
 		id: 'app.settings.privacy.telemetry.reset-installation-id',
@@ -70,7 +70,7 @@ const messages = defineMessages({
 	discordRichPresenceDescription: {
 		id: 'app.settings.privacy.discord-rich-presence.description',
 		defaultMessage:
-			'Show Modrinth App as your current activity on Discord. This does not affect Rich Presence added to instances by mods. Requires an app restart.',
+			'Show Resent as your current activity on Discord. This does not affect Rich Presence added to instances by mods. Requires an app restart.',
 	},
 })
 
@@ -109,18 +109,6 @@ watch(
 </script>
 
 <template>
-	<div class="flex items-center justify-between gap-4">
-		<div>
-			<h2 class="m-0 text-lg font-semibold text-contrast">
-				{{ formatMessage(messages.discordRichPresenceTitle) }}
-			</h2>
-			<p class="m-0 mt-1">
-				{{ formatMessage(messages.discordRichPresenceDescription) }}
-			</p>
-		</div>
-		<Toggle id="disable-discord-rpc" v-model="settings.discord_rpc" />
-	</div>
-
 	<div v-if="adConsentAvailable" class="mt-6">
 		<h2 class="m-0 text-lg font-semibold text-contrast">
 			{{ formatMessage(messages.adsConsentTitle) }}

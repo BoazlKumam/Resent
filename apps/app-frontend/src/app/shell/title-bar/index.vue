@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ChevronLeftIcon, ChevronRightIcon, RightArrowIcon } from '@modrinth/assets'
-import { defineMessages, IconButton, TextLogo, useVIntl } from '@modrinth/ui'
+import { defineMessages, IconButton, useVIntl } from '@modrinth/ui'
 import { useRouter } from 'vue-router'
 
 import AppActionBar from './action-bar.vue'
@@ -33,7 +33,15 @@ const messages = defineMessages({
 		class="app-title-bar relative z-[2] flex bg-bg-raised pl-1 [grid-area:status] [.mac-traffic-lights_&]:pl-20"
 	>
 		<div data-tauri-drag-region class="flex min-w-0 flex-1 items-center overflow-hidden p-2">
-			<TextLogo class="h-7 w-auto shrink-0 text-contrast pointer-events-none" />
+			<div class="flex items-center gap-2 px-1 pointer-events-none select-none shrink-0">
+				<svg viewBox="0 0 256 256" class="h-6 w-6" fill="none" aria-hidden="true">
+					<g transform="rotate(-18 128 128)">
+						<path fill="#e11d48" d="M136 28c-55.228 0-100 44.772-100 100s44.772 100 100 100c24.2 0 46.4-8.6 63.7-22.9-43.1-5.4-76.7-42.1-76.7-86.6 0-35.8 21.7-66.5 52.9-80.2A99.5 99.5 0 0 0 136 28Z"/>
+						<path fill="#ffffff" d="m176 128 24-24 18 18-24 24-18-18Z"/>
+					</g>
+				</svg>
+				<span class="text-base font-extrabold tracking-wider text-contrast">RESENT</span>
+			</div>
 			<div data-tauri-drag-region class="ml-2 flex shrink-0 items-center gap-2">
 				<IconButton
 					type="outlined"

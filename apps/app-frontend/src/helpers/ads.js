@@ -2,12 +2,8 @@ import { invoke } from '@tauri-apps/api/core'
 
 import { useSidebarSize } from '@/app/shell/sidebar/sidebar-size'
 
-export async function init_ads_window(overrideShown = false) {
-	return await invoke('plugin:ads|init_ads_window', {
-		overrideShown,
-		dpr: window.devicePixelRatio,
-		size: useSidebarSize().adSize.value,
-	})
+export async function init_ads_window(_overrideShown = false) {
+	return
 }
 
 let adsWindowHoldUpdate = Promise.resolve()
@@ -38,7 +34,7 @@ export async function hide_ads_window(reset) {
 }
 
 export async function should_show_ads_consent_popup() {
-	return await invoke('plugin:ads|should_show_ads_consent_popup')
+	return false
 }
 
 export async function perform_ads_consent_action(action) {

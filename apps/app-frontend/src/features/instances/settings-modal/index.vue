@@ -150,6 +150,7 @@ const tabs = computed<TabbedModalTab[]>(() => [
 		category: tabCategories.game,
 		content: SandboxSettings,
 		badge: commonMessages.beta,
+		shown: false,
 	},
 	{
 		name: defineMessage({

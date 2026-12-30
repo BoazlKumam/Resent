@@ -41,9 +41,20 @@
 	font-family: 'bundled-minecraft-font-mrapp', monospace;
 }
 
-:root {
+:root,
+html.dark-mode,
+html.oled-mode {
 	font-family: var(--font-standard, sans-serif), sans-serif;
 	color-scheme: dark;
+	--color-bg: #000000;
+	--color-raised-bg: #09090c;
+	--color-button-bg: #111116;
+	--color-button-bg-hover: #1b151a;
+	--color-button-border: #2d1e26;
+	--color-divider: #241920;
+	--color-divider-dark: #241920;
+	--surface-4: #1f171d;
+	--surface-5: #2d1e26;
 	--view-width: calc(100% - 5rem);
 	--expanded-view-width: calc(100% - 13rem);
 	--medal-promotion-bg: #000;

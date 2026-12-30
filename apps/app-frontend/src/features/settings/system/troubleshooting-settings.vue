@@ -65,7 +65,7 @@ const messages = defineMessages({
 	debugInfoDescription: {
 		id: 'app.settings.resource-management.debug-info.description',
 		defaultMessage:
-			'Export app logs and diagnostic data to a ZIP file to share with Modrinth support.',
+			'Export app logs and diagnostic data to a ZIP file to share with Resent support.',
 	},
 	reportAdTitle: {
 		id: 'app.settings.troubleshooting.report-ad.title',
@@ -74,7 +74,7 @@ const messages = defineMessages({
 	reportAdDescription: {
 		id: 'app.settings.troubleshooting.report-ad.description',
 		defaultMessage:
-			"Seen an inappropriate or offensive ad? Copy its details while it's showing and send them to <support>Modrinth Support</support>. We'll review it and remove it.",
+			"Seen an inappropriate or offensive ad? Copy its details while it's showing and send them to <support>Resent Support</support>. We'll review it and remove it.",
 	},
 	copyAdDetails: {
 		id: 'app.settings.troubleshooting.report-ad.copy',

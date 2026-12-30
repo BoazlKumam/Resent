@@ -30,7 +30,12 @@ export async function check_reachable() {
  * @property {string} user_code - The code to enter on the verification_uri page.
  */
 export async function login() {
-	return await invoke('plugin:auth|login')
+	window.dispatchEvent(new CustomEvent('mc-auth-lab:open-login'))
+	return null
+}
+
+export async function login_password(username, password) {
+	return await invoke('plugin:auth|login_password', { username, password })
 }
 
 /**

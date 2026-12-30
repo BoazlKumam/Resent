@@ -41,6 +41,44 @@
 			<span class="truncate">{{ account.profile.name }}</span>
 		</template>
 	</TeleportOverflowMenu>
+
+	<Teleport to="body">
+		<div
+			v-if="showLoginModal"
+			class="fixed inset-0 z-[9999] flex items-center justify-center bg-black/65 p-4"
+			@click.self="showLoginModal = false"
+		>
+			<form
+				class="flex w-full max-w-sm flex-col gap-3 rounded-2xl border border-surface-5 bg-bg-raised p-5 shadow-xl"
+				@submit.prevent="submitPasswordLogin"
+			>
+				<h2 class="m-0 text-lg font-bold text-contrast">Sign in to Minecraft</h2>
+				<p class="m-0 text-xs text-secondary">Enter your account username and password.</p>
+				<input
+					v-model="loginUsername"
+					type="text"
+					placeholder="Username"
+					required
+					autofocus
+					class="rounded-lg border border-surface-5 bg-button-bg px-3 py-2 text-sm text-contrast outline-none"
+				/>
+				<input
+					v-model="loginPassword"
+					type="password"
+					placeholder="Password"
+					required
+					class="rounded-lg border border-surface-5 bg-button-bg px-3 py-2 text-sm text-contrast outline-none"
+				/>
+				<span v-if="loginError" class="text-xs text-red">{{ loginError }}</span>
+				<div class="mt-1 flex justify-end gap-2">
+					<Button type="button" @click="showLoginModal = false">Cancel</Button>
+					<Button type="colored" color="brand" :disabled="loginDisabled" @click="submitPasswordLogin">
+						{{ loginDisabled ? 'Signing in...' : 'Sign In' }}
+					</Button>
+				</div>
+			</form>
+		</div>
+	</Teleport>
 </template>
 
 <script setup lang="ts">
@@ -56,13 +94,13 @@ import {
 	useVIntl,
 } from '@modrinth/ui'
 import type { Ref } from 'vue'
-import { computed, onUnmounted, ref } from 'vue'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
 
 import { useAppEvent } from '@/composables/use-app-event'
 import { handleSevereError } from '@/composables/use-error.js'
 import {
 	get_default_user,
-	login as login_flow,
+	login_password,
 	remove_user,
 	set_default_user,
 	users,
@@ -105,7 +143,12 @@ async function updateHeadUrl(skin: Skin | null) {
 	if (request === headRequest) equippedHeadUrl.value = url
 }
 
+onMounted(() => {
+	window.addEventListener('mc-auth-lab:open-login', login)
+})
+
 onUnmounted(() => {
+	window.removeEventListener('mc-auth-lab:open-login', login)
 	headRequest++
 	skinRequest++
 })
@@ -235,15 +278,32 @@ async function setAccount(account: MinecraftCredential) {
 	emit('change')
 }
 
+const showLoginModal = ref(false)
+const loginUsername = ref('')
+const loginPassword = ref('')
+const loginError = ref('')
+
 async function login() {
+	loginError.value = ''
+	loginUsername.value = ''
+	loginPassword.value = ''
+	showLoginModal.value = true
+}
+
+async function submitPasswordLogin() {
 	loginDisabled.value = true
-	const loggedIn = await login_flow().catch(handleSevereError)
-
-	if (loggedIn) {
-		await setAccount(loggedIn)
+	loginError.value = ''
+	try {
+		const loggedIn = await login_password(loginUsername.value, loginPassword.value)
+		if (loggedIn) {
+			await setAccount(loggedIn)
+			showLoginModal.value = false
+		}
+	} catch (error) {
+		loginError.value = error instanceof Error ? error.message : String(error)
+	} finally {
+		loginDisabled.value = false
 	}
-
-	loginDisabled.value = false
 }
 
 async function logout(id: string) {

@@ -76,12 +76,11 @@ const messages = defineMessages({
 	},
 	descriptionHeader: {
 		id: 'minecraft-required.description-header',
-		defaultMessage: 'Sign in to a Microsoft account',
+		defaultMessage: 'Sign in to your account',
 	},
 	description: {
 		id: 'minecraft-required.description',
-		defaultMessage:
-			'You need a Microsoft account that owns Minecraft before you can launch and play.',
+		defaultMessage: 'You need to sign in before you can launch and play.',
 	},
 	getSupport: {
 		id: 'minecraft-required.get-support',
@@ -89,7 +88,7 @@ const messages = defineMessages({
 	},
 	signIn: {
 		id: 'minecraft-required.sign-in',
-		defaultMessage: 'Sign in to Microsoft',
+		defaultMessage: 'Sign in',
 	},
 	dontHaveAccount: {
 		id: 'minecraft-required.dont-have-account',

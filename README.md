@@ -10,6 +10,12 @@
 ![Commit Activity](https://img.shields.io/github/commit-activity/m/Modrinth/code?color=c78aff&label=commits&style=for-the-badge)
 ![Last Commit](https://img.shields.io/github/last-commit/Modrinth/code?color=c78aff&label=last%20commit&style=for-the-badge)
 
+## Resent
+
+Modified fork of [modrinth/code](https://github.com/modrinth/code) (GPL-3.0 / AGPL-3.0) with custom Yggdrasil/Drasl authentication, OLED crimson theme, and built-in world hosting.
+
+---
+
 ## Modrinth Monorepo
 
 Welcome to the Modrinth Monorepo, the primary codebase for the Modrinth website, app, API and documentation. It contains ![Lines of code](https://img.shields.io/endpoint?url=https://loctopus.creeperkatze.dev/github/modrinth/code/badge%3Fformat%3Dhuman&logoColor=white&color=black&label=) lines of code and has ![Contributors](https://img.shields.io/github/contributors/Modrinth/code?color=black&label=) contributors!

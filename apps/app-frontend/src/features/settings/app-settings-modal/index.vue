@@ -162,6 +162,7 @@ const tabs = [
 		icon: ShieldIcon,
 		content: SandboxSettings,
 		badge: commonMessages.beta,
+		shown: false,
 	},
 	{
 		name: defineMessage({
@@ -217,7 +218,7 @@ const tabs = [
 ]
 
 const availableTabs = computed(() =>
-	tabs.filter((tab) => !tab.developerOnly || appSettings.devMode),
+	tabs.filter((tab) => tab.shown !== false && (!tab.developerOnly || appSettings.devMode)),
 )
 
 const modal = ref<InstanceType<typeof TabbedModal> | null>(null)
@@ -321,7 +322,7 @@ const messages = defineMessages({
 	},
 	appVersion: {
 		id: 'app.settings.app-version',
-		defaultMessage: 'Modrinth App {version}',
+		defaultMessage: 'Resent {version}',
 	},
 	macos: {
 		id: 'app.settings.operating-system.macos',
@@ -361,7 +362,12 @@ const messages = defineMessages({
 						}"
 						@click="devModeCount"
 					>
-						<ModrinthIcon aria-hidden="true" class="w-6 h-6" />
+						<svg viewBox="0 0 256 256" aria-hidden="true" class="w-6 h-6" fill="none">
+							<g transform="rotate(-18 128 128)">
+								<path fill="#e11d48" d="M136 28c-55.228 0-100 44.772-100 100s44.772 100 100 100c24.2 0 46.4-8.6 63.7-22.9-43.1-5.4-76.7-42.1-76.7-86.6 0-35.8 21.7-66.5 52.9-80.2A99.5 99.5 0 0 0 136 28Z"/>
+								<path fill="#ffffff" d="m176 128 24-24 18 18-24 24-18-18Z"/>
+							</g>
+						</svg>
 					</button>
 					<div v-if="appInfo" class="max-w-[200px]">
 						<p class="m-0">

@@ -3,7 +3,6 @@ import { ImportIcon, PlusIcon } from '@modrinth/assets'
 import { Button, defineMessages, IntlFormatted, useVIntl } from '@modrinth/ui'
 import { useEventListener, useOnline } from '@vueuse/core'
 
-import modrinthSocialIcon from '@/assets/welcome/modrinth-social-icon.png'
 import { injectInstanceCreation } from '@/features/instances/instance-creation-context'
 
 const instanceCreation = injectInstanceCreation()
@@ -14,7 +13,7 @@ const { formatMessage } = useVIntl()
 const messages = defineMessages({
 	welcomeTitle: {
 		id: 'app.welcome-screen.title',
-		defaultMessage: 'Welcome to Modrinth',
+		defaultMessage: 'Welcome to Resent',
 	},
 	welcomeDescription: {
 		id: 'app.welcome-screen.description',
@@ -67,8 +66,15 @@ useEventListener(window, 'keydown', (event: KeyboardEvent) => {
 					class="dot-pattern pointer-events-none absolute left-1/2 -top-52 -z-10 h-[29.875rem] w-[min(25.9375rem,80vw)] -translate-x-1/2 rounded-2xl [@media(max-height:700px)]:h-[23rem]"
 					aria-hidden="true"
 				/>
-				<div class="size-[6.25rem]">
-					<img :src="modrinthSocialIcon" alt="" class="pointer-events-none size-full" />
+				<div
+					class="flex size-[6.25rem] items-center justify-center rounded-3xl border border-[#e11d48]/30 bg-gradient-to-br from-[#1a050b] to-[#09090b] shadow-[0_0_40px_rgba(225,29,72,0.22)]"
+				>
+					<svg viewBox="0 0 256 256" class="size-16" fill="none" aria-hidden="true">
+						<g transform="rotate(-18 128 128)">
+							<path fill="#e11d48" d="M136 28c-55.228 0-100 44.772-100 100s44.772 100 100 100c24.2 0 46.4-8.6 63.7-22.9-43.1-5.4-76.7-42.1-76.7-86.6 0-35.8 21.7-66.5 52.9-80.2A99.5 99.5 0 0 0 136 28Z"/>
+							<path fill="#ffffff" d="m176 128 24-24 18 18-24 24-18-18Z"/>
+						</g>
+					</svg>
 				</div>
 				<div class="flex flex-col items-center gap-2">
 					<h1 class="m-0 flex items-center gap-2 text-2xl font-semibold leading-8 text-contrast">

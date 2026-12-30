@@ -81,7 +81,7 @@
     "defaultMessage": "{interval, select, fiveDays {5 days} monthly {month} quarterly {3 months} yearly {year} other {{interval}}}"
   },
   "billing.resubscribe-modal.plan-item": {
-    "defaultMessage": "Modrinth Hosting ({plan})"
+    "defaultMessage": "Resent Tunnels ({plan})"
   },
   "billing.resubscribe-modal.plan.custom": {
     "defaultMessage": "Custom"
@@ -108,7 +108,7 @@
     "defaultMessage": "Tax"
   },
   "billing.resubscribe-modal.title": {
-    "defaultMessage": "Resubscribe to Modrinth Hosting"
+    "defaultMessage": "Resubscribe to Resent Tunnels"
   },
   "browse.advanced-filters.apply-saved-preferences": {
     "defaultMessage": "Apply saved preferences"
@@ -1605,7 +1605,7 @@
     "defaultMessage": "Automatically attributed"
   },
   "external-files.permissions-card.reason.globally-allowed.description": {
-    "defaultMessage": "We've seen this file before and have prepared an attribution for you. If something seems wrong, please contact Modrinth Support via the Help Center"
+    "defaultMessage": "We've seen this file before and have prepared an attribution for you. If something seems wrong, please contact Resent Support via the Help Center"
   },
   "external-files.permissions-card.reason.license": {
     "defaultMessage": "License"
@@ -3729,16 +3729,16 @@
     "defaultMessage": "Keep files updated when the server changes"
   },
   "modal.open-in-app.get-app": {
-    "defaultMessage": "Get Modrinth App"
+    "defaultMessage": "Get Resent"
   },
   "modal.open-in-app.opening-automatically": {
-    "defaultMessage": "The Modrinth App will open automatically..."
+    "defaultMessage": "Resent will open automatically..."
   },
   "modal.open-in-app.title": {
-    "defaultMessage": "Opening Modrinth App"
+    "defaultMessage": "Opening Resent"
   },
   "modal.open-in-app.why-use": {
-    "defaultMessage": "Why use the Modrinth App"
+    "defaultMessage": "Why use Resent"
   },
   "modal.tabbed.collapse": {
     "defaultMessage": "Collapse"
@@ -3822,7 +3822,7 @@
     "defaultMessage": "Moderator"
   },
   "omorphia.component.badge.label.modrinth-team": {
-    "defaultMessage": "Modrinth Team"
+    "defaultMessage": "Resent team"
   },
   "omorphia.component.badge.label.pending": {
     "defaultMessage": "Pending"
@@ -3948,7 +3948,7 @@
     "defaultMessage": "A Modrinth user."
   },
   "profile.block-user.admonition-body": {
-    "defaultMessage": "{username} will not be able to send you friend requests, invite you to shared instances or invite you to Modrinth Hosting servers."
+    "defaultMessage": "{username} will not be able to send you friend requests, invite you to shared instances or invite you to Resent Tunnels servers."
   },
   "profile.block-user.admonition-title": {
     "defaultMessage": "Are you sure you want to block this user?"
@@ -4134,7 +4134,7 @@
     "defaultMessage": "Restricted"
   },
   "profile.official-account": {
-    "defaultMessage": "Official Modrinth account"
+    "defaultMessage": "Official Resent account"
   },
   "profile.official-account.bio": {
     "defaultMessage": "The official user account of Modrinth. Get support at <support-link></support-link> or via email at <email></email>"
@@ -6630,13 +6630,13 @@
     "defaultMessage": "Learn more"
   },
   "servers.list-empty.modrinth-hosting-label": {
-    "defaultMessage": "Modrinth Hosting"
+    "defaultMessage": "Resent Tunnels"
   },
   "servers.list-empty.new-server-button": {
     "defaultMessage": "New server"
   },
   "servers.list-empty.no-servers-description": {
-    "defaultMessage": "Install mods, invite friends, and play together all from the Modrinth App."
+    "defaultMessage": "Install mods, invite friends, and play together all from Resent."
   },
   "servers.list-empty.one-click-mod-installs-description": {
     "defaultMessage": "Pick your favorite mods and we handle the rest."
@@ -6645,13 +6645,13 @@
     "defaultMessage": "One-click mod installs"
   },
   "servers.list-empty.play-with-friends-description": {
-    "defaultMessage": "Invite friends to play your server with one-click play from the Modrinth App."
+    "defaultMessage": "Invite friends to play your server with one-click play from Resent."
   },
   "servers.list-empty.play-with-friends-title": {
     "defaultMessage": "Play with friends"
   },
   "servers.list-empty.sign-in-button": {
-    "defaultMessage": "Sign in to Modrinth"
+    "defaultMessage": "Sign in to Resent"
   },
   "servers.list-empty.simple-setup-description": {
     "defaultMessage": "Set up your server just like a single player world."
@@ -6708,7 +6708,7 @@
     "defaultMessage": "Your subscription is set to cancel on <date>{formattedDate}</date>. "
   },
   "servers.listing.notice.suspended": {
-    "defaultMessage": "Your server has been suspended. Please contact Modrinth Support for more information."
+    "defaultMessage": "Your server has been suspended. Please contact Resent Support for more information."
   },
   "servers.listing.notice.upgrading": {
     "defaultMessage": "Your server's hardware is currently being upgraded and will be back online shortly."
@@ -6777,7 +6777,7 @@
     "defaultMessage": "Hang on, we're reconnecting to your server."
   },
   "servers.manage.contact-support-button": {
-    "defaultMessage": "Contact Modrinth Support"
+    "defaultMessage": "Contact Resent Support"
   },
   "servers.manage.error.alert-notice": {
     "defaultMessage": "Our systems automatically alert our team when there's an issue. We are already working on getting them back online."
@@ -6789,10 +6789,10 @@
     "defaultMessage": "Error details:"
   },
   "servers.manage.error.queue-notice": {
-    "defaultMessage": "If you recently purchased your Modrinth Hosting server, it is currently in a queue and will appear here as soon as it's ready. <warning>Do not attempt to purchase a new server.</warning>"
+    "defaultMessage": "If you recently purchased your Resent Tunnels server, it is currently in a queue and will appear here as soon as it's ready. <warning>Do not attempt to purchase a new server.</warning>"
   },
   "servers.manage.error.support-notice": {
-    "defaultMessage": "If you require personalized support regarding the status of your server, please contact Modrinth Support."
+    "defaultMessage": "If you require personalized support regarding the status of your server, please contact Resent Support."
   },
   "servers.manage.error.title": {
     "defaultMessage": "Servers could not be loaded"
@@ -6846,7 +6846,7 @@
     "defaultMessage": "Reload"
   },
   "servers.manage.resubscribe-error.text": {
-    "defaultMessage": "An error occurred while resubscribing to your Modrinth server."
+    "defaultMessage": "An error occurred while resubscribing to your Resent server."
   },
   "servers.manage.resubscribe-error.title": {
     "defaultMessage": "Error resubscribing"
@@ -6867,7 +6867,7 @@
     "defaultMessage": "Search {count} {count, plural, one {server} other {servers}}..."
   },
   "servers.manage.servers-title": {
-    "defaultMessage": "Modrinth Hosting"
+    "defaultMessage": "Resent Tunnels"
   },
   "servers.manage.shared-servers-title": {
     "defaultMessage": "Shared servers"
@@ -6906,10 +6906,10 @@
     "defaultMessage": "Your Medal server trial has ended and your server has been suspended. Please upgrade to continue using your server."
   },
   "servers.medal-listing.notice.suspended": {
-    "defaultMessage": "Your server has been suspended. Please update your billing information or contact Modrinth Support for more information."
+    "defaultMessage": "Your server has been suspended. Please update your billing information or contact Resent Support for more information."
   },
   "servers.medal-listing.notice.suspended-with-reason": {
-    "defaultMessage": "Your server has been suspended: {reason}. Please update your billing information or contact Modrinth Support for more information."
+    "defaultMessage": "Your server has been suspended: {reason}. Please update your billing information or contact Resent Support for more information."
   },
   "servers.medal-listing.notice.upgrading": {
     "defaultMessage": "Your server's hardware is currently being upgraded and will be back online shortly."
@@ -7023,7 +7023,7 @@
     "defaultMessage": "Copy server address"
   },
   "servers.play.card.app.description": {
-    "defaultMessage": "The easiest way to play is with the Modrinth App, which automatically installs all the required content for you and the players on your server."
+    "defaultMessage": "The easiest way to play is with Resent, which automatically installs all the required content for you and the players on your server."
   },
   "servers.play.card.app.invite-button": {
     "defaultMessage": "Invite players"
@@ -7032,7 +7032,7 @@
     "defaultMessage": "Play server"
   },
   "servers.play.card.app.title": {
-    "defaultMessage": "Play with Modrinth App"
+    "defaultMessage": "Play with Resent"
   },
   "servers.play.card.launcher.description": {
     "defaultMessage": "Install the required content using your preferred launcher, then add the server address in-game to join."
@@ -7152,7 +7152,7 @@
     "defaultMessage": "Starting the server will push these changes to all invited players. They will be asked to update their instance the next time they play."
   },
   "servers.purchase.notification.success.text": {
-    "defaultMessage": "Your Modrinth Hosting purchase was completed successfully."
+    "defaultMessage": "Your Resent Tunnels purchase was completed successfully."
   },
   "servers.purchase.notification.success.title": {
     "defaultMessage": "Purchase success"
@@ -7254,7 +7254,7 @@
     "defaultMessage": "Where would you like your server to be located?"
   },
   "servers.region.region-unsupported": {
-    "defaultMessage": "Region not listed? <link>Let us know where you'd like to see Modrinth Hosting next!</link>"
+    "defaultMessage": "Region not listed? <link>Let us know where you'd like to see Resent Tunnels next!</link>"
   },
   "servers.region.southeast-asia": {
     "defaultMessage": "Singapore"
@@ -7452,7 +7452,7 @@
     "defaultMessage": "Configure your world"
   },
   "servers.setup.onboarding.step.invite-friends.description": {
-    "defaultMessage": "Invite friends to your server with a link and let them join in one click from the Modrinth App."
+    "defaultMessage": "Invite friends to your server with a link and let them join in one click from Resent."
   },
   "servers.setup.onboarding.step.invite-friends.title": {
     "defaultMessage": "Invite your friends"
@@ -7464,7 +7464,7 @@
     "defaultMessage": "Your server is ready. Here's what you need to do to start playing!"
   },
   "servers.setup.onboarding.welcome.title": {
-    "defaultMessage": "Welcome to Modrinth Hosting"
+    "defaultMessage": "Welcome to Resent Hosting"
   },
   "servers.setup.rate-limit.text": {
     "defaultMessage": "You are being rate limited. Please try again later."
@@ -7506,7 +7506,7 @@
     "defaultMessage": "Pause video"
   },
   "servers.sharing-update.purchase-description": {
-    "defaultMessage": "Get a server and share it directly with friends. When they accept in the Modrinth App, we’ll create an instance for them that is managed by your server."
+    "defaultMessage": "Get a server and share it directly with friends. When they accept in Resent, we’ll create an instance for them that is managed by your server."
   },
   "servers.sharing-update.resume": {
     "defaultMessage": "Resume"
@@ -7575,13 +7575,13 @@
     "defaultMessage": "+ tax"
   },
   "settings.billing.charges.product.medal-trial": {
-    "defaultMessage": "Modrinth Hosting - Medal Trial"
+    "defaultMessage": "Resent Tunnels - Medal Trial"
   },
   "settings.billing.charges.product.midas": {
     "defaultMessage": "Modrinth Plus"
   },
   "settings.billing.charges.product.pyro": {
-    "defaultMessage": "Modrinth Hosting"
+    "defaultMessage": "Resent Tunnels"
   },
   "settings.billing.charges.product.unknown": {
     "defaultMessage": "Modrinth purchase"
@@ -7674,7 +7674,7 @@
     "defaultMessage": "Dark"
   },
   "settings.display.theme.description": {
-    "defaultMessage": "Select your preferred color theme across Modrinth."
+    "defaultMessage": "Select your preferred color theme across Resent."
   },
   "settings.display.theme.light": {
     "defaultMessage": "Light"
@@ -7698,7 +7698,7 @@
     "defaultMessage": "Use this theme everywhere you're signed in. Turn this off to keep a separate theme on this device."
   },
   "settings.display.theme.sync-across-devices.sign-in-tooltip": {
-    "defaultMessage": "Sign into Modrinth to sync theme"
+    "defaultMessage": "Sign into Resent to sync theme"
   },
   "settings.display.theme.system": {
     "defaultMessage": "Sync with system"
@@ -7719,7 +7719,7 @@
     "defaultMessage": "Search results"
   },
   "settings.language.coverage.app-tooltip": {
-    "defaultMessage": "About {percentage}% of the Modrinth App is available in this language."
+    "defaultMessage": "About {percentage}% of Resent is available in this language."
   },
   "settings.language.coverage.label": {
     "defaultMessage": "{percentage}% supported"
@@ -7755,7 +7755,7 @@
     "defaultMessage": "Personal access tokens"
   },
   "settings.preferences.update-failed.description": {
-    "defaultMessage": "Your settings could not be saved to your Modrinth account. Please try again."
+    "defaultMessage": "Your settings could not be saved to your Resent account. Please try again."
   },
   "settings.preferences.update-failed.title": {
     "defaultMessage": "Failed to sync settings"
@@ -7785,10 +7785,10 @@
     "defaultMessage": "An error occurred while updating your profile. Please try again."
   },
   "settings.profile.sign-in-required.description": {
-    "defaultMessage": "Sign in with a Modrinth account to customize your public profile."
+    "defaultMessage": "Sign in with a Resent account to customize your public profile."
   },
   "settings.profile.sign-in-required.title": {
-    "defaultMessage": "Modrinth account required"
+    "defaultMessage": "Resent account required"
   },
   "settings.profile.username.change": {
     "defaultMessage": "Change username"
@@ -7827,7 +7827,7 @@
     "defaultMessage": "Send you friend requests"
   },
   "settings.social.blocked-users.restriction.hosting": {
-    "defaultMessage": "Invite you to manage a Modrinth Hosting server"
+    "defaultMessage": "Invite you to manage a Resent Tunnels server"
   },
   "settings.social.blocked-users.restriction.shared-instances": {
     "defaultMessage": "Invite you to shared instances"
@@ -7857,7 +7857,7 @@
     "defaultMessage": "Friend requests"
   },
   "settings.social.hosting-access.description": {
-    "defaultMessage": "Control who can invite you to manage a Modrinth Hosting server."
+    "defaultMessage": "Control who can invite you to manage a Resent Tunnels server."
   },
   "settings.social.hosting-access.title": {
     "defaultMessage": "Hosting access invites"
@@ -7890,10 +7890,10 @@
     "defaultMessage": "Shared instance invites"
   },
   "settings.social.sign-in-required.description": {
-    "defaultMessage": "You can control who can interact with you, and manage blocked users with a Modrinth Account"
+    "defaultMessage": "You can control who can interact with you, and manage blocked users with a Resent account"
   },
   "settings.social.sign-in-required.title": {
-    "defaultMessage": "Modrinth account required"
+    "defaultMessage": "Resent account required"
   },
   "settings.social.title": {
     "defaultMessage": "Social"
@@ -8799,10 +8799,10 @@
     "defaultMessage": "Early Shader Adopter"
   },
   "user.profile.badge.hosting-alpha.about.1": {
-    "defaultMessage": "This user participated in a closed alpha test of Modrinth Hosting before we launched Modrinth Hosting Beta in November 2024."
+    "defaultMessage": "This user participated in a closed alpha test of Resent Tunnels before we launched Resent Tunnels Beta in November 2024."
   },
   "user.profile.badge.hosting-alpha.name": {
-    "defaultMessage": "Modrinth Hosting Alpha Tester"
+    "defaultMessage": "Resent Tunnels Alpha Tester"
   },
   "user.profile.badge.moderator.about.1": {
     "defaultMessage": "This user works for Modrinth as a Content Moderator."
@@ -8814,7 +8814,7 @@
     "defaultMessage": "Content Moderator"
   },
   "user.profile.badge.plus.about.1": {
-    "defaultMessage": "This user is going the extra mile to support Modrinth and the creators on the platform."
+    "defaultMessage": "This user is going the extra mile to support Resent and the creators on the platform."
   },
   "user.profile.badge.plus.link": {
     "defaultMessage": "Click to learn more about how you can become a member."
@@ -8835,13 +8835,13 @@
     "defaultMessage": "This user works for Modrinth."
   },
   "user.profile.badge.staff.name": {
-    "defaultMessage": "Modrinth Team"
+    "defaultMessage": "Resent team"
   },
   "user.role.moderator": {
     "defaultMessage": "Content Moderator"
   },
   "user.role.modrinth-team": {
-    "defaultMessage": "Modrinth Team"
+    "defaultMessage": "Resent team"
   },
   "version.content.name": {
     "defaultMessage": "Name"

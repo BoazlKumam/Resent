@@ -210,7 +210,7 @@ const messages = defineMessages({
 	},
 	signInButton: {
 		id: 'app.skins.sign-in.button',
-		defaultMessage: 'Sign in to Microsoft',
+		defaultMessage: 'Sign in',
 	},
 	searchPlaceholder: {
 		id: 'app.skins.search-placeholder',
@@ -1206,7 +1206,6 @@ await loadSkins()
 					@click="login"
 				>
 					<SpinnerIcon v-if="minecraftAccounts?.loginDisabled" class="animate-spin" />
-					<WindowsIcon v-else />
 					{{ formatMessage(messages.signInButton) }}
 				</Button>
 			</div>

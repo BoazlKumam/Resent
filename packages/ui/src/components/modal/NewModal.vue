@@ -875,7 +875,7 @@ defineOptions({
 
 	/* Fade variants */
 	&.standard {
-		background: linear-gradient(to bottom, rgba(29, 48, 43, 0.52) 0%, rgba(14, 21, 26, 0.95) 100%);
+		background: linear-gradient(to bottom, rgba(24, 9, 14, 0.60) 0%, rgba(0, 0, 0, 0.94) 100%);
 	}
 
 	&.warning {

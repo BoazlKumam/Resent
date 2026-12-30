@@ -82,8 +82,7 @@ async function inspectDebugInfo(text: string) {
 			<Admonition
 				class="shadow-none"
 				type="warning"
-				body="	We couldn't sign you into your Microsoft account. This may be due to account restrictions or
-				regional limitations."
+				body="We couldn't sign you into your account. Please check your username and password."
 			>
 			</Admonition>
 
