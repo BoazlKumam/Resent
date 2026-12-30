@@ -13,14 +13,93 @@ use crate::util::fetch::INSECURE_REQWEST_CLIENT;
 #[tracing::instrument]
 pub async fn check_reachable() -> crate::Result<()> {
     let resp = INSECURE_REQWEST_CLIENT
-        .get("https://sessionserver.mojang.com/session/minecraft/hasJoined")
+        .get("http://localhost:25585/authlib-injector")
+        .timeout(std::time::Duration::from_secs(5))
         .send()
         .await?;
-    if resp.status() == StatusCode::NO_CONTENT {
-        return Ok(());
-    }
     resp.error_for_status()?;
     Ok(())
+}
+
+#[tracing::instrument(skip(password))]
+pub async fn login_yggdrasil(
+    username: &str,
+    password: &str,
+) -> crate::Result<Credentials> {
+    #[derive(serde::Deserialize)]
+    struct YggProfile {
+        id: String,
+        name: String,
+    }
+    #[derive(serde::Deserialize)]
+    #[serde(rename_all = "camelCase")]
+    struct YggAuthResp {
+        access_token: String,
+        client_token: String,
+        selected_profile: Option<YggProfile>,
+        available_profiles: Option<Vec<YggProfile>>,
+    }
+    #[derive(serde::Deserialize)]
+    #[serde(rename_all = "camelCase")]
+    struct YggErrResp {
+        error_message: Option<String>,
+    }
+
+    let state = State::get().await?;
+    let resp = INSECURE_REQWEST_CLIENT
+        .post("http://localhost:25585/authlib-injector/authserver/authenticate")
+        .json(&serde_json::json!({
+            "agent": { "name": "Minecraft", "version": 1 },
+            "username": username.trim(),
+            "password": password,
+            "requestUser": true
+        }))
+        .send()
+        .await?;
+
+    if !resp.status().is_success() {
+        let status = resp.status();
+        let err: YggErrResp = resp
+            .json()
+            .await
+            .unwrap_or(YggErrResp { error_message: None });
+        anyhow::bail!(
+            "{}",
+            err.error_message
+                .unwrap_or_else(|| format!("Authentication failed ({status})"))
+        );
+    }
+
+    let data: YggAuthResp = resp.json().await?;
+    let profile = data
+        .selected_profile
+        .or_else(|| data.available_profiles.and_then(|v| v.into_iter().next()))
+        .context("No Minecraft profile found on this account")?;
+    let uuid = uuid::Uuid::parse_str(&profile.id)
+        .context("Invalid player UUID from auth server")?;
+
+    let credentials = Credentials {
+        offline_profile: crate::state::MinecraftProfile {
+            id: uuid,
+            name: profile.name,
+            ..Default::default()
+        },
+        access_token: data.access_token,
+        refresh_token: format!("drasl:{}", data.client_token),
+        expires: chrono::Utc::now() + chrono::Duration::days(30),
+        active: true,
+    };
+    credentials.upsert(&state.pool).await?;
+
+    if let Err(error) =
+        crate::onboarding_checklist::mark_logged_into_minecraft().await
+    {
+        tracing::warn!(
+            "Failed to mark Minecraft login in onboarding checklist: {error}"
+        );
+    }
+
+    Ok(credentials)
 }
 
 #[tracing::instrument]
@@ -30,7 +109,7 @@ pub async fn begin_login() -> crate::Result<MinecraftLoginFlow> {
     crate::state::login_begin(&state.pool).await
 }
 
-#[tracing::instrument]
+#[tracing::instrument(skip(code, flow))]
 pub async fn finish_login(
     code: &str,
     flow: MinecraftLoginFlow,

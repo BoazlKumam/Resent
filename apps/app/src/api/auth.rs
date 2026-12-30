@@ -12,6 +12,7 @@ pub fn init<R: Runtime>() -> TauriPlugin<R> {
         .invoke_handler(tauri::generate_handler![
             check_reachable,
             login,
+            login_password,
             remove_user,
             get_default_user,
             set_default_user,
@@ -157,6 +158,14 @@ async fn sign_in<R: Runtime>(
 
     window.close()?;
     Ok(SignInOutcome::TimedOut)
+}
+
+#[tauri::command]
+pub async fn login_password(
+    username: String,
+    password: String,
+) -> Result<Credentials> {
+    Ok(minecraft_auth::login_yggdrasil(&username, &password).await?)
 }
 
 #[tauri::command]

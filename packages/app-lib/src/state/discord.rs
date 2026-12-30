@@ -30,33 +30,18 @@ impl DiscordGuard {
     /// This MUST be called first in any client method that requires a connection, because those can PANIC if the client is not connected
     /// (No connection is different than a failed connection, the latter will not panic and can be retried)
     pub async fn retry_if_not_ready(&self) -> bool {
-        let mut client = self.client.write().await;
-        if !self.connected.load(std::sync::atomic::Ordering::Relaxed) {
-            if client.connect().is_ok() {
-                self.connected
-                    .store(true, std::sync::atomic::Ordering::Relaxed);
-                return true;
-            }
-            return false;
-        }
-        true
+        false
     }
 
     /// Set the activity to the given message
     /// First checks if discord is disabled, and if so, clear the activity instead
     pub async fn set_activity(
         &self,
-        msg: &str,
-        reconnect_if_fail: bool,
-        pool: &SqlitePool,
+        _msg: &str,
+        _reconnect_if_fail: bool,
+        _pool: &SqlitePool,
     ) -> crate::Result<()> {
-        // Check if discord is disabled, and if so, clear the activity instead
-        let settings = crate::state::Settings::get(pool).await?;
-        if !settings.discord_rpc {
-            Ok(self.clear_activity(true).await?)
-        } else {
-            Ok(self.force_set_activity(msg, reconnect_if_fail).await?)
-        }
+        Ok(())
     }
 
     /// Sets the activity to the given message, regardless of if discord is disabled or offline
@@ -124,28 +109,10 @@ impl DiscordGuard {
     /// Clear the activity, but if there is a running profile, set the activity to that instead
     pub async fn clear_to_default(
         &self,
-        reconnect_if_fail: bool,
-        pool: &SqlitePool,
-        process_manager: &ProcessManager,
+        _reconnect_if_fail: bool,
+        _pool: &SqlitePool,
+        _process_manager: &ProcessManager,
     ) -> crate::Result<()> {
-        let settings = crate::state::Settings::get(pool).await?;
-        if !settings.discord_rpc {
-            println!("Discord is disabled, clearing activity");
-            return self.clear_activity(true).await;
-        }
-
-        let running_instances = process_manager.get_all();
-        if let Some(existing_child) = running_instances.first() {
-            self.set_activity(
-                &format!("Playing {}", existing_child.instance_name),
-                reconnect_if_fail,
-                pool,
-            )
-            .await?;
-        } else {
-            self.set_activity("Idling...", reconnect_if_fail, pool)
-                .await?;
-        }
         Ok(())
     }
 }

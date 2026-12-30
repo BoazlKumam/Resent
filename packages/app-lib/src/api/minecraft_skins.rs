@@ -339,8 +339,7 @@ pub async fn get_available_skins() -> crate::Result<Vec<Skin>> {
 
     let current_skin = online_profile
         .as_ref()
-        .map(|profile| profile.current_skin())
-        .transpose()?;
+        .and_then(|profile| profile.current_skin());
     let current_cape_id = online_profile
         .as_ref()
         .and_then(|profile| profile.current_cape())
@@ -625,9 +624,12 @@ async fn add_and_equip_custom_skin_now(
         )?,
     };
 
-    let equipped_skin = profile.current_skin()?;
-    let equipped_skin_texture_key = equipped_skin.texture_key();
-    let equipped_skin_variant = equipped_skin.variant;
+    let (equipped_skin_texture_key, equipped_skin_variant) =
+        if let Some(equipped_skin) = profile.current_skin() {
+            (equipped_skin.texture_key(), equipped_skin.variant)
+        } else {
+            (Arc::from(local_texture_key), variant)
+        };
     let insert_position = if local_texture_key
         != equipped_skin_texture_key.as_ref()
     {
@@ -774,7 +776,17 @@ async fn persist_equipped_skin(
     skin: &Skin,
     texture_blob: &[u8],
 ) -> crate::Result<()> {
-    let equipped_skin = profile.current_skin()?;
+    let Some(equipped_skin) = profile.current_skin() else {
+        CustomMinecraftSkin {
+            texture_key: skin.texture_key.to_string(),
+            variant: skin.variant,
+            cape_id: skin.cape_id,
+            display_order: 0,
+        }
+        .remove(profile.id, &state.pool)
+        .await?;
+        return Ok(());
+    };
     let equipped_skin_texture_key = equipped_skin.texture_key();
     let equipped_skin_variant = equipped_skin.variant;
     let texture_key_changed =
@@ -1263,7 +1275,9 @@ async fn preserve_current_profile_skin(
     state: &State,
     profile: &MinecraftProfile,
 ) -> crate::Result<()> {
-    let current_skin = profile.current_skin()?;
+    let Some(current_skin) = profile.current_skin() else {
+        return Ok(());
+    };
     let current_skin_texture_key = current_skin.texture_key();
     let current_cape_id = profile.current_cape().map(|cape| cape.id);
 

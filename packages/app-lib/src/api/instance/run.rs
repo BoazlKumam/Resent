@@ -230,6 +230,7 @@ async fn run_credentials(
 
     if let Some(project_id) = server_play_project_id(&context.link)
         && !project_id.trim().is_empty()
+        && !credentials.refresh_token.starts_with("drasl:")
     {
         let server_id = uuid::Uuid::new_v4().to_string();
         let join_result = fetch::INSECURE_REQWEST_CLIENT

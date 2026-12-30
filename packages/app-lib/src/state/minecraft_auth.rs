@@ -1,6 +1,5 @@
 use crate::ErrorKind;
 use crate::util::fetch::INSECURE_REQWEST_CLIENT;
-use anyhow::Context;
 use base64::Engine;
 use base64::prelude::{BASE64_STANDARD, BASE64_URL_SAFE_NO_PAD};
 use chrono::{DateTime, Duration, TimeZone, Utc};
@@ -302,7 +301,7 @@ pub async fn login_begin(
     }
 }
 
-#[tracing::instrument]
+#[tracing::instrument(skip(code, flow, exec))]
 pub async fn login_finish(
     code: &str,
     flow: MinecraftLoginFlow,
@@ -361,7 +360,7 @@ pub async fn login_finish(
     Ok(credentials)
 }
 
-#[derive(Deserialize, Debug)]
+#[derive(Deserialize)]
 pub struct Credentials {
     /// The offline profile of the user these credentials are for.
     ///
@@ -374,6 +373,18 @@ pub struct Credentials {
     pub refresh_token: String,
     pub expires: DateTime<Utc>,
     pub active: bool,
+}
+
+impl std::fmt::Debug for Credentials {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("Credentials")
+            .field("offline_profile", &self.offline_profile)
+            .field("access_token", &"[REDACTED]")
+            .field("refresh_token", &"[REDACTED]")
+            .field("expires", &self.expires)
+            .field("active", &self.active)
+            .finish()
+    }
 }
 
 /// An entry in the player profile cache, keyed by player UUID.
@@ -517,6 +528,30 @@ impl Credentials {
         &mut self,
         exec: impl sqlx::Executor<'_, Database = sqlx::Sqlite> + Copy,
     ) -> crate::Result<()> {
+        if let Some(client_token) = self.refresh_token.strip_prefix("drasl:") {
+            #[derive(Deserialize)]
+            #[serde(rename_all = "camelCase")]
+            struct YggRefreshResp {
+                access_token: String,
+                client_token: String,
+            }
+            let resp = INSECURE_REQWEST_CLIENT
+                .post("http://localhost:25585/authlib-injector/authserver/refresh")
+                .json(&json!({
+                    "accessToken": self.access_token,
+                    "clientToken": client_token,
+                }))
+                .send()
+                .await?
+                .error_for_status()?;
+            let data: YggRefreshResp = resp.json().await?;
+            self.access_token = data.access_token;
+            self.refresh_token = format!("drasl:{}", data.client_token);
+            self.expires = Utc::now() + Duration::days(30);
+            self.upsert(exec).await?;
+            return Ok(());
+        }
+
         let oauth_token = oauth_refresh(&self.refresh_token).await?;
         let (pair, current_date) =
             DeviceTokenPair::refresh_and_get_device_token(
@@ -1182,7 +1217,7 @@ struct OAuthToken {
     // pub foci: String,
 }
 
-#[tracing::instrument]
+#[tracing::instrument(skip(code, verifier))]
 async fn oauth_token(
     code: &str,
     verifier: &str,
@@ -1232,7 +1267,7 @@ async fn oauth_token(
     })
 }
 
-#[tracing::instrument]
+#[tracing::instrument(skip(refresh_token))]
 async fn oauth_refresh(
     refresh_token: &str,
 ) -> Result<RequestWithDate<OAuthToken>, MinecraftAuthenticationError> {
@@ -1291,7 +1326,7 @@ struct SisuAuthorize {
     // pub web_page: String,
 }
 
-#[tracing::instrument(skip(key))]
+#[tracing::instrument(skip(session_id, access_token, device_token, key))]
 async fn sisu_authorize(
     session_id: Option<&str>,
     access_token: &str,
@@ -1333,7 +1368,7 @@ async fn sisu_authorize(
     })
 }
 
-#[tracing::instrument(skip(key))]
+#[tracing::instrument(skip(authorize, device_token, key))]
 async fn xsts_authorize(
     authorize: SisuAuthorize,
     device_token: &str,
@@ -1374,7 +1409,7 @@ struct MinecraftToken {
     // pub expires_in: u64,
 }
 
-#[tracing::instrument]
+#[tracing::instrument(skip(token))]
 async fn minecraft_token(
     token: DeviceToken,
 ) -> Result<MinecraftToken, MinecraftAuthenticationError> {
@@ -1548,8 +1583,10 @@ pub struct MinecraftProfile {
     ///
     /// As of 2025-04-08, in the production Mojang profile endpoint every
     /// player has a single skin.
+    #[serde(default)]
     pub skins: Vec<MinecraftSkin>,
     /// The capes the player is known to have.
+    #[serde(default)]
     pub capes: Vec<MinecraftCape>,
     /// The instant when the profile was fetched. See also [Self::is_fresh].
     #[serde(skip)]
@@ -1574,14 +1611,10 @@ impl MinecraftProfile {
     }
 
     /// Returns the currently selected skin for this profile.
-    pub fn current_skin(&self) -> crate::Result<&MinecraftSkin> {
-        self.skins
-            .iter()
-            .find(|skin| {
-                skin.state == MinecraftCharacterExpressionState::Active
-            })
-            // There should always be one active skin, even when the player uses their default skin
-            .context("no active skin found")
+    pub fn current_skin(&self) -> Option<&MinecraftSkin> {
+        self.skins.iter().find(|skin| {
+            skin.state == MinecraftCharacterExpressionState::Active
+        })
     }
 
     /// Returns the currently selected cape for this profile.
@@ -1616,7 +1649,7 @@ async fn minecraft_profile(
 ) -> Result<MinecraftProfile, MinecraftAuthenticationError> {
     let res = auth_retry(|| {
         INSECURE_REQWEST_CLIENT
-            .get("https://api.minecraftservices.com/minecraft/profile")
+            .get("http://localhost:25585/services/minecraft/profile")
             .header("Accept", "application/json")
             .header("User-Agent", MINECRAFT_SERVICES_USER_AGENT)
             .bearer_auth(token)
@@ -1662,7 +1695,7 @@ async fn minecraft_profile(
 #[serde(rename_all = "camelCase")]
 struct MinecraftEntitlements {}
 
-#[tracing::instrument]
+#[tracing::instrument(skip(token))]
 async fn minecraft_entitlements(
     token: &str,
 ) -> Result<MinecraftEntitlements, MinecraftAuthenticationError> {
@@ -1769,7 +1802,7 @@ struct SignedRequestResponse<T> {
     pub body: T,
 }
 
-#[tracing::instrument(skip(key))]
+#[tracing::instrument(skip(authorization, raw_body, key))]
 async fn send_signed_request<T: DeserializeOwned>(
     authorization: Option<&str>,
     url: &str,
@@ -1869,4 +1902,39 @@ fn generate_oauth_challenge() -> String {
 
     let bytes: Vec<u8> = (0..64).map(|_| rng.random::<u8>()).collect();
     bytes.iter().map(|byte| format!("{byte:02x}")).collect()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn credentials_debug_redacts_tokens() {
+        let creds = Credentials {
+            offline_profile: MinecraftProfile {
+                id: Uuid::nil(),
+                name: "Steve".to_string(),
+                ..Default::default()
+            },
+            access_token: "super-secret-access".to_string(),
+            refresh_token: "drasl:super-secret-refresh".to_string(),
+            expires: Utc::now(),
+            active: true,
+        };
+        let debug = format!("{creds:?}");
+        assert!(!debug.contains("super-secret-access"));
+        assert!(!debug.contains("super-secret-refresh"));
+        assert!(debug.contains("[REDACTED]"));
+        assert!(debug.contains("Steve"));
+    }
+
+    #[test]
+    fn profile_deserializes_without_skins_or_capes() {
+        let profile: MinecraftProfile =
+            serde_json::from_str(r#"{"id":"00000000-0000-0000-0000-000000000000","name":"Alex"}"#)
+                .unwrap();
+        assert_eq!(profile.name, "Alex");
+        assert!(profile.skins.is_empty());
+        assert!(profile.capes.is_empty());
+    }
 }

@@ -1242,7 +1242,7 @@ pub async fn launch_minecraft(
         &java_version.architecture,
         minecraft_updated,
     )?);
-    let jvm_args = args::get_jvm_arguments(
+    let mut jvm_args = args::get_jvm_arguments(
         args.get(&d::minecraft::ArgumentType::Jvm)
             .map(|x| x.as_slice()),
         &natives_dir,
@@ -1334,6 +1334,21 @@ pub async fn launch_minecraft(
     }
     let sandbox_env = sandbox::select_env(state, sandboxed)?;
     tracing::info!(instance_id = %instance.id, sandboxed, "Resolved sandbox for launch");
+    if !sandboxed {
+        jvm_args.extend(
+            [
+                "-Dminecraft.api.env=custom",
+                "-Dminecraft.api.auth.host=http://localhost:25585/auth",
+                "-Dminecraft.api.account.host=http://localhost:25585/account",
+                "-Dminecraft.api.profiles.host=http://localhost:25585/account",
+                "-Dminecraft.api.session.host=http://localhost:25585/session",
+                "-Dminecraft.api.services.host=http://localhost:25585/services",
+                "-Dminecraft.api.discovery.host=http://localhost:25585/discovery/minecraft/client",
+            ]
+            .into_iter()
+            .map(str::to_string),
+        );
+    }
 
     let profile = credentials.maybe_online_profile().await;
     let sandbox_session = sandbox::prepare_session(
