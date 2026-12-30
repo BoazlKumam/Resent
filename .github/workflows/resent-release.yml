@@ -1,0 +1,71 @@
+name: Resent Cross-Platform Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  MODRINTH_API_URL: https://api.modrinth.com/v2/
+  MODRINTH_API_URL_V3: https://api.modrinth.com/v3/
+  MODRINTH_API_BASE_URL: https://api.modrinth.com/
+  MODRINTH_AUTH_URL: http://localhost:25585
+  MODRINTH_LAUNCHER_META_URL: https://launcher-meta.modrinth.com
+  MODRINTH_SOCKET_URL: wss://api.modrinth.com
+  MODRINTH_URL: https://modrinth.com
+  MODRINTH_CLIENT_ID: resent-local
+  SHARED_INSTANCES_API_BASE_URL: https://api.modrinth.com/
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            args: --bundles nsis
+          - os: macos-latest
+            args: --target universal-apple-darwin --bundles dmg
+          - os: ubuntu-22.04
+            args: --bundles deb,appimage
+
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Linux dependencies
+        if: matrix.os == 'ubuntu-22.04'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
+
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.os == 'macos-latest' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
+
+      - name: Install JS dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build Resent installers
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          projectPath: apps/app
+          tauriScript: pnpm --filter @modrinth/app exec tauri
+          args: ${{ matrix.args }}
+          tagName: v__VERSION__
+          releaseName: Resent v__VERSION__
+          releaseDraft: true
+          prerelease: false
