@@ -12,6 +12,7 @@ pub mod metadata;
 pub mod minecraft_skins;
 pub mod mr_auth;
 pub mod onboarding_checklist;
+pub mod p2p_share;
 pub mod process;
 pub mod reports;
 pub mod settings;
@@ -29,6 +30,7 @@ mod ads_occlusion_windows;
 pub mod cache;
 pub mod files;
 pub mod friends;
+pub mod tunnels;
 pub mod worlds;
 
 mod oauth_utils;

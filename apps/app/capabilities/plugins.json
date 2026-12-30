@@ -6,6 +6,7 @@
 	"permissions": [
 		"dialog:allow-open",
 		"dialog:allow-confirm",
+		"tunnels:default",
 		"opener:default",
 		"os:allow-platform",
 		"os:allow-version",

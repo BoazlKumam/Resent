@@ -345,6 +345,7 @@ fn main() {
         .plugin(api::files::init())
         .plugin(api::ads::init())
         .plugin(api::friends::init())
+        .plugin(api::tunnels::init())
         .plugin(api::worlds::init())
         .manage(PendingUpdateData::default())
         .manage(RestartAfterPendingUpdate::default())
@@ -389,6 +390,12 @@ fn main() {
                 {
                     tracing::warn!(
                         "Failed to send queued analytics events before exit"
+                    );
+                }
+
+                if matches!(&event, tauri::RunEvent::ExitRequested { .. }) {
+                    tauri::async_runtime::block_on(
+                        api::tunnels::shutdown_cleanup(),
                     );
                 }
 

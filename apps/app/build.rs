@@ -14,6 +14,7 @@ fn main() {
                     .commands(&[
                         "check_reachable",
                         "login",
+                        "login_password",
                         "remove_user",
                         "get_default_user",
                         "set_default_user",
@@ -480,6 +481,29 @@ fn main() {
                         "friend_statuses",
                         "add_friend",
                         "remove_friend",
+                    ])
+                    .default_permission(
+                        DefaultPermissionRule::AllowAllCommands,
+                    ),
+            )
+            .plugin(
+                "tunnels",
+                InlinedPlugin::new()
+                    .commands(&[
+                        "get_managed_packs",
+                        "sync_managed_pack",
+                        "remove_managed_pack",
+                        "start_tunnel",
+                        "stop_tunnel",
+                        "get_tunnel_status",
+                        "list_shareable_instances",
+                        "start_shared_host",
+                        "join_shared_host",
+                        "list_directory_rooms",
+                        "host_directory_room",
+                        "join_directory_room",
+                        "get_hosting_mode",
+                        "set_hosting_mode",
                     ])
                     .default_permission(
                         DefaultPermissionRule::AllowAllCommands,
