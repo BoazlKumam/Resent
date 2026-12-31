@@ -14,9 +14,9 @@ env:
   MODRINTH_API_URL_V3: https://api.modrinth.com/v3/
   MODRINTH_API_BASE_URL: https://api.modrinth.com/
   MODRINTH_AUTH_URL: http://localhost:25585
-  MODRINTH_LAUNCHER_META_URL: https://launcher-meta.modrinth.com
+  MODRINTH_LAUNCHER_META_URL: https://launcher-meta.modrinth.com/
   MODRINTH_SOCKET_URL: wss://api.modrinth.com
-  MODRINTH_URL: https://modrinth.com
+  MODRINTH_URL: https://modrinth.com/
   MODRINTH_CLIENT_ID: resent-local
   SHARED_INSTANCES_API_BASE_URL: https://api.modrinth.com/
 
