@@ -1459,7 +1459,7 @@ async fn minecraft_token(
 }
 
 #[derive(
-    sqlx::Type, Deserialize, Serialize, Debug, Copy, Clone, PartialEq, Eq,
+    sqlx::Type, Deserialize, Serialize, Debug, Copy, Clone, PartialEq, Eq, Default,
 )]
 #[serde(rename_all = "UPPERCASE")]
 #[sqlx(rename_all = "UPPERCASE")]
@@ -1469,6 +1469,7 @@ pub enum MinecraftSkinVariant {
     /// The slim player model, with arms that are 3 pixels wide.
     Slim,
     /// The player model is unknown.
+    #[default]
     #[serde(other)]
     Unknown, // Defensive handling of unexpected Mojang API return values to
              // prevent breaking the entire profile parsing
@@ -1520,6 +1521,8 @@ pub struct MinecraftSkin {
     )]
     pub texture_key: Option<Arc<str>>,
     /// The player model variant this skin is for.
+    /// Drasl v4.0.2 serializes this field as `"string"` instead of `"variant"`.
+    #[serde(default, alias = "string")]
     pub variant: MinecraftSkinVariant,
     /// User-friendly name for the skin.
     ///

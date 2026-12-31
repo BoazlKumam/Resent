@@ -107,6 +107,7 @@ struct PendingSkinChangeState {
 struct PendingSkinChangeEntry {
     change: PendingSkinChange,
     generation: u64,
+    retries: u8,
 }
 
 enum PendingEffectiveSkinChange {
@@ -1072,9 +1073,14 @@ async fn set_pending_skin_change(change: PendingSkinChange) {
             .get(&profile_id)
             .map_or(1, |entry| entry.generation.wrapping_add(1));
 
-        state
-            .pending
-            .insert(profile_id, PendingSkinChangeEntry { change, generation });
+        state.pending.insert(
+            profile_id,
+            PendingSkinChangeEntry {
+                change,
+                generation,
+                retries: 0,
+            },
+        );
 
         generation
     };
@@ -1191,11 +1197,15 @@ async fn flush_pending_skin_change_inner(
         };
 
         if let Err(error) = execute_pending_skin_change(&entry.change).await {
-            let profile_id = entry.change.profile_id();
-            let generation = entry.generation;
-            let mut state = PENDING_SKIN_CHANGE.lock().await;
-            state.pending.entry(profile_id).or_insert(entry);
-            schedule_pending_skin_change_flush(profile_id, generation);
+            if entry.retries < 3 {
+                let profile_id = entry.change.profile_id();
+                let generation = entry.generation;
+                let mut entry = entry;
+                entry.retries += 1;
+                let mut state = PENDING_SKIN_CHANGE.lock().await;
+                state.pending.entry(profile_id).or_insert(entry);
+                schedule_pending_skin_change_flush(profile_id, generation);
+            }
 
             return Err(error);
         }
